@@ -55,7 +55,7 @@ export class IntroExperience {
     this.atmosphere.update(dt, state);
     this.postLook.update(state);
 
-    this.fog.style.opacity = `${0.32 + state.transitionWeight * 0.24 + state.scene2Weight * 0.1}`;
+    this.fog.style.opacity = `${0.3 + state.transitionWeight * 0.26 + state.scene2Weight * 0.12}`;
 
     this.rafId = requestAnimationFrame(this.tick);
   }
@@ -65,5 +65,8 @@ export class IntroExperience {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
     }
+
+    this.atmosphere.destroy();
+    this.root.remove();
   }
 }
