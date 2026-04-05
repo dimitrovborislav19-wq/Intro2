@@ -1,23 +1,35 @@
 export const introConfig = {
   duration: 4.8,
-  scene1End: 2.2,
-  transitionEnd: 3.4,
+  timings: {
+    scene1Start: 0.0,
+    scene1End: 2.2,
+    transitionStart: 2.2,
+    transitionEnd: 3.4,
+    scene2Start: 3.4,
+    scene2End: 4.8,
+  },
   palette: {
     dark: '#02070a',
+    deepBlue: '#07141d',
     teal: '#1ddfd1',
     cyan: '#63f5ff',
-    emerald: '#3be8aa',
+    ice: '#cafcff',
   },
   mood: {
-    cameraPushPx: 110,
-    particleCount: 90,
-    baseGlow: 0.18,
-    transitionGlowBoost: 0.24,
+    cameraPushPx: 120,
+    particleCount: 96,
+    baseGlow: 0.16,
+    transitionGlowBoost: 0.28,
+    transitionBlurMax: 0.16,
   },
 };
 
 export function clamp01(value) {
   return Math.min(1, Math.max(0, value));
+}
+
+export function lerp(a, b, t) {
+  return a + (b - a) * t;
 }
 
 export function smoothstep(edge0, edge1, x) {
