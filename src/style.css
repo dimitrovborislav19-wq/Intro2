@@ -1,0 +1,151 @@
+:root {
+  --bg0: #020608;
+  --bg1: #04131a;
+  --teal: #1ddfd1;
+  --cyan: #63f5ff;
+  --emerald: #3be8aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(circle at 50% 45%, #031018 0%, var(--bg0) 60%, #010203 100%);
+  color: #d6ffff;
+  font-family: Inter, Segoe UI, Roboto, sans-serif;
+  overflow: hidden;
+}
+
+#app,
+.intro-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-root {
+  isolation: isolate;
+  background: radial-gradient(circle at 50% 50%, rgba(8, 24, 30, 0.5) 0%, rgba(1, 5, 7, 0.96) 70%);
+}
+
+.intro-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+}
+
+.core-center,
+.construction-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.core-center {
+  width: 26vmin;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 42% 38%, rgba(14, 26, 34, 0.8) 0%, rgba(3, 7, 10, 0.98) 63%, #010203 100%);
+  box-shadow:
+    0 0 0.6vmin rgba(105, 255, 250, 0.12),
+    0 0 6vmin rgba(9, 129, 145, 0.18),
+    inset 0 0 1.8vmin rgba(84, 231, 244, 0.14),
+    inset 0 0 7vmin rgba(0, 0, 0, 0.7);
+}
+
+.core-pupil {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(29, 223, 209, 0.2) 0%, rgba(4, 13, 17, 0.3) 40%, rgba(1, 3, 4, 0.9) 100%);
+  box-shadow: inset 0 0 2vmin rgba(63, 241, 255, 0.18);
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(90, 238, 235, 0.25);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+.construction-shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64vmin;
+  height: 64vmin;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%);
+}
+
+.struct-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%) rotate(var(--rot));
+  border: 1px solid rgba(98, 246, 255, 0.32);
+  border-radius: 14%;
+  box-shadow: 0 0 1.8vmin rgba(27, 213, 224, 0.2), inset 0 0 1.2vmin rgba(34, 160, 155, 0.16);
+}
+
+.construction-center {
+  width: 14vmin;
+  aspect-ratio: 1;
+  border-radius: 18%;
+  background: radial-gradient(circle at 45% 30%, rgba(126, 255, 240, 0.95) 0%, rgba(42, 154, 173, 0.85) 30%, rgba(8, 30, 37, 0.95) 72%, rgba(1, 4, 7, 1) 100%);
+  box-shadow:
+    0 0 6vmin rgba(46, 230, 232, 0.42),
+    0 0 2vmin rgba(30, 183, 175, 0.48),
+    inset 0 0 2vmin rgba(183, 255, 248, 0.35);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0.56) 95%);
+  z-index: 12;
+}
+
+.fog-overlay {
+  position: absolute;
+  inset: -10%;
+  opacity: 0.42;
+  background:
+    radial-gradient(circle at 45% 43%, rgba(32, 121, 141, 0.2), transparent 55%),
+    radial-gradient(circle at 60% 56%, rgba(22, 80, 103, 0.16), transparent 53%),
+    radial-gradient(circle at 54% 62%, rgba(13, 49, 56, 0.15), transparent 65%);
+  filter: blur(1.4vmin);
+  z-index: 8;
+}
+
+.particles {
+  z-index: 9;
+}
+
+.post-glow {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 11;
+  opacity: 0.18;
+  background: radial-gradient(circle at 50% 50%, rgba(103, 255, 243, 0.15) 0%, rgba(74, 221, 214, 0.04) 30%, rgba(0, 0, 0, 0) 70%);
+}
