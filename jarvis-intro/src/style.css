@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #08131f 0%, #02070d 52%, #010306 100%);
+  font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+.hud {
+  position: fixed;
+  left: clamp(1.2rem, 3vw, 2.4rem);
+  bottom: clamp(1.4rem, 3.8vh, 2.6rem);
+  z-index: 4;
+  display: grid;
+  gap: 0.38rem;
+  min-width: min(28rem, 62vw);
+  padding: 0.62rem 0.9rem 0.72rem;
+  border: 1px solid rgba(117, 193, 228, 0.25);
+  background: linear-gradient(120deg, rgba(5, 16, 28, 0.58), rgba(5, 11, 21, 0.18));
+  box-shadow: inset 0 0 28px rgba(84, 179, 225, 0.06);
+  letter-spacing: 0.18em;
+  pointer-events: none;
+}
+
+.hud__eyebrow {
+  font-size: clamp(0.52rem, 0.75vw, 0.64rem);
+  color: rgba(152, 211, 236, 0.86);
+  text-transform: uppercase;
+}
+
+.hud__title {
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  color: #a8e7ff;
+  text-transform: uppercase;
+}
+
+.hud__meta {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  font-size: clamp(0.54rem, 0.76vw, 0.66rem);
+  color: rgba(230, 245, 255, 0.68);
+  text-transform: uppercase;
+}
